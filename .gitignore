@@ -1,0 +1,21 @@
+@"
+# Виртуальное окружение
+venv/
+env/
+ENV/
+
+# База SQLite и миграции (если не хочешь их публиковать)
+db.sqlite3
+*/migrations/
+
+# Кэши, логи, IDE
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+.idea/
+.vscode/
+*.log
+.env
+"@ | Out-File -Encoding UTF8 .gitignore
