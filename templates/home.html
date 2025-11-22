@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load bootstrap5 %}{% load static %}
+{% block content %}
+<style>
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: invert(1);
+    width: 2rem;
+    height: 2rem;
+}
+</style>
+{% bootstrap_css %} {% bootstrap_javascript %}
+
+<div id="carouselExampleAutoplaying" class="carousel slide py-5 mb-5" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="{% static 'photo/logo.png' %}" class="d-block w-100" alt="Слайд 1">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'photo/image13.webp' %}" class="d-block w-100" alt="Слайд 2">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'photo/logo.png' %}" class="d-block w-100" alt="Слайд 3">
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Предыдущий</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Следующий</span>
+  </button>
+</div>
+
+<div class="py-5">
+  <div class="container">
+    <h1 class="text-center mb-4">Добро пожаловать на портал «Корочки.есть»</h1>
+
+    <div class="row justify-content-center">
+      <div class="col-md-10 col-lg-8">
+        <div class="card shadow-sm p-4 border-0">
+          <p>
+            Портал <strong>«Корочки.есть»</strong> — это система для записи на онлайн-курсы
+            дополнительного профессионального образования.
+          </p>
+
+          <p>
+            Чтобы воспользоваться сервисом, необходимо пройти регистрацию.
+            После входа в систему пользователь может подать заявку, указав:
+          </p>
+
+          <ul>
+            <li>наименование курса</li>
+            <li>дату начала обучения</li>
+            <li>способ оплаты</li>
+          </ul>
+
+          <p>
+            Все заявки отправляются администратору на проверку. Он может изменить их статус.
+          </p>
+
+          <p class="mb-0">
+            С помощью портала процесс записи становится удобным и понятным.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

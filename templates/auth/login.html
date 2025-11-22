@@ -1,0 +1,33 @@
+{% load bootstrap5 %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login</title>
+    {% bootstrap_css %} {% bootstrap_javascript %}
+  </head>
+  <body
+    class="d-flex align-items-center justify-content-center vh-100 bg-light"
+  >
+    <div class="card shadow-sm p-4" style="max-width: 400px; width: 100%">
+      <h4 class="text-center mb-4">Вход</h4>
+
+      <form method="post">
+        {% csrf_token %} {% bootstrap_form form %}
+        <div class="d-flex justify-content-center mt-3">
+          <button type="submit" class="btn btn-primary">Войти</button>
+        </div>
+      </form>
+
+      <div class="text-center mt-3">
+        <small class="text-muted">
+          Нет аккаунта?
+          <a href="{% url 'registration' %}" class="text-decoration-none"
+            >Зарегистрироваться</a
+          >
+        </small>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+{% load bootstrap5 %}
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Регистрация</title>
+    {% bootstrap_css %} {% bootstrap_javascript %}
+  </head>
+  <body
+    class="d-flex align-items-center justify-content-center vh-100 bg-light"
+  >
+    <div class="card shadow-sm p-4 my-3" style="max-width: 500px; width: 100%">
+      <h4 class="text-center mb-4">Регистрация</h4>
+
+      <form method="post" novalidate id="registrationForm">
+        {% csrf_token %} {% bootstrap_form form %}
+
+        <!-- Согласие на обработку ПДн -->
+        <div class="form-check mb-3">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            required
+            id="privacy_policy"
+            name="privacy_policy"
+          />
+          <label class="form-check-label small" for="privacy_policy">
+            Я даю согласие на обработку моих персональных данных в соответствии
+            с
+            <a href="/privacy-policy/" target="_blank">
+              Политикой конфиденциальности
+            </a>
+          </label>
+        </div>
+
+        {% buttons %}
+        <button type="submit" class="btn btn-primary w-100" id="submitBtn">
+          Создать аккаунт
+        </button>
+        {% endbuttons %}
+      </form>
+
+      <div class="text-center mt-3">
+        <small class="text-muted">
+          Уже есть аккаунт?
+          <a href="{% url 'login' %}" class="text-decoration-none">Войти</a>
+        </small>
+      </div>
+    </div>
+
+    <script>
+      // Дополнительная проверка на клиенте
+      document
+        .getElementById("registrationForm")
+        .addEventListener("submit", function (e) {
+          const checkbox = document.getElementById("privacy_policy");
+          if (!checkbox.checked) {
+            e.preventDefault();
+            alert(
+              "Для регистрации необходимо принять согласие на обработку персональных данных"
+            );
+            checkbox.focus();
+          }
+        });
+    </script>
+  </body>
+</html>

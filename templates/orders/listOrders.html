@@ -1,0 +1,96 @@
+{% extends "base.html" %} {% load bootstrap5 %} {% block content %}
+<div class="container my-5">
+  <div class="row">
+    {% for order in course %}
+    <div class="col-md-6 col-lg-4 mb-4">
+      <div class="card h-100">
+        <div class="card-header">
+          <h5 class="card-title mb-0">{{ order.get_course_display }}</h5>
+        </div>
+        <div class="card-body">
+          <p class="text-muted"><small>Дата: {{ order.date }}</small></p>
+          {% if order.review_text %}
+          <p><strong>Ваш отзыв:</strong> {{ order.review_text }}</p>
+          {% endif %}
+        </div>
+        <div class="card-footer">
+          <span class="badge bg-secondary">{{ order.get_status_display }}</span>
+
+          {% if order.status == 'completed' %}
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-primary float-end"
+            data-bs-toggle="modal"
+            data-bs-target="#reviewModal{{ order.id }}"
+          >
+            Оставить отзыв
+          </button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="reviewModal{{ order.id }}"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form method="post" action="{% url 'add_review' order.id %}">
+            {% csrf_token %}
+            <div class="modal-header">
+              <h5 class="modal-title">Оставить отзыв о курсе</h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+              ></button>
+            </div>
+            <div class="modal-body">
+              <textarea
+                name="review_text"
+                class="form-control"
+                rows="4"
+                placeholder="Напишите ваш отзыв..."
+                {%
+                if
+                order.review_text
+                %}readonly{%
+                endif
+                %}
+              >
+{{ order.review_text }}</textarea
+              >
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Закрыть
+              </button>
+
+              {% if not order.review_text %}
+              <button type="submit" class="btn btn-primary">Отправить</button>
+              {% else %}
+              <button type="button" class="btn btn-success" disabled>
+                Отзыв уже оставлен
+              </button>
+              {% endif %}
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    {% empty %}
+    <div class="col-12">
+      <div class="alert alert-info">У вас пока нет заявок</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
